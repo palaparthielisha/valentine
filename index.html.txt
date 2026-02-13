@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+<style>
+body {
+   text-align: center;
+   font-family: Arial, sans-serif;
+   background: linear-gradient(#ffdde1, #ee9ca7);
+   overflow: hidden;
+   margin-top: 110px;
+}
+h1 {
+   color: #d6336c;
+   padding: 15px;
+}
+button {
+   font-size: 20px;
+   padding: 14px 26px;
+   margin: 15px;
+   border: none;
+   border-radius: 12px;
+   cursor: pointer;
+}
+#yesBtn {
+   background-color: #ff4d88;
+   color: white;
+}
+#noBtn {
+   background-color: #666;
+   color: white;
+   position: absolute;
+}
+#result {
+   display: none;
+   padding: 20px;
+}
+.heart {
+   position: fixed;
+   color: red;
+   font-size: 24px;
+   animation: floatUp 4s linear infinite;
+}
+@keyframes floatUp {
+   from { transform: translateY(100vh); opacity: 1; }
+   to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<h1>
+Hey Lakshmi Prasanna Ramavarapu,<br>
+Will you be my Valentine? 💖
+</h1>
+<button id="yesBtn" onclick="yesClicked()">YES 💕</button>
+<button id="noBtn">NO 😢</button>
+<div id="result">
+<h1>💍 Officially My Valentine 💖</h1>
+<p style="font-size:20px;">
+   From the moment you walked into my life,<br>
+   everything became brighter, warmer, and more beautiful 💕<br><br>
+   Your smile is my favorite sight,<br>
+   your voice is my favorite sound,<br>
+   and your happiness is my favorite goal ❤️<br><br>
+   I promise to stand beside you,<br>
+   laugh with you, support you,<br>
+   and love you more with every passing day 💖<br><br>
+   Today, tomorrow, and always…<br>
+   you are my heart’s favorite place 💗
+</p>
+<h2 id="countdown"></h2>
+<button onclick="openWhatsApp()">💬 Chat with me ❤️</button>
+</div>
+<!-- Romantic Music -->
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+<script>
+const noBtn = document.getElementById("noBtn");
+// Move NO button (mouse + touch)
+function moveButton(x, y) {
+   const rect = noBtn.getBoundingClientRect();
+   if (Math.abs(x - rect.left) < 120 &&
+       Math.abs(y - rect.top) < 80) {
+       const newX = Math.random() * (window.innerWidth - 100);
+       const newY = Math.random() * (window.innerHeight - 50);
+       noBtn.style.left = newX + "px";
+       noBtn.style.top = newY + "px";
+   }
+}
+document.addEventListener("mousemove", e => moveButton(e.clientX, e.clientY));
+document.addEventListener("touchmove", e => {
+   const t = e.touches[0];
+   moveButton(t.clientX, t.clientY);
+});
+// YES clicked
+function yesClicked() {
+   document.getElementById("yesBtn").style.display = "none";
+   document.getElementById("noBtn").style.display = "none";
+   document.getElementById("result").style.display = "block";
+   // Play music
+   document.getElementById("music").play();
+   // Confetti
+   for (let i = 0; i < 120; i++) {
+       const confetti = document.createElement("div");
+       confetti.innerHTML = "🎉";
+       confetti.style.position = "fixed";
+       confetti.style.left = Math.random() * 100 + "%";
+       confetti.style.top = "-10px";
+       confetti.style.fontSize = "24px";
+       confetti.style.animation = "floatUp 3s linear forwards";
+       document.body.appendChild(confetti);
+   }
+   // Floating hearts
+   setInterval(() => {
+       const heart = document.createElement("div");
+       heart.className = "heart";
+       heart.innerHTML = "❤️";
+       heart.style.left = Math.random() * 100 + "%";
+       document.body.appendChild(heart);
+   }, 300);
+   startCountdown();
+}
+// Countdown — EDIT DATE IF YOU WANT
+function startCountdown() {
+   const date = new Date("Feb 14, 2026 18:00:00").getTime();
+   setInterval(() => {
+       const now = new Date().getTime();
+       const gap = date - now;
+       const h = Math.floor(gap / (1000*60*60));
+       const m = Math.floor((gap % (1000*60*60)) / (1000*60));
+       document.getElementById("countdown").innerHTML =
+           "Counting every moment until I see you 💕 " + h + "h " + m + "m";
+   }, 1000);
+}
+// WhatsApp redirect — ADD YOUR NUMBER
+function openWhatsApp() {
+   window.open("https://wa.me/91XXXXXXXXXX?text=I%20said%20YES%20❤️");
+}
+</script>
+</body>
+</html>
